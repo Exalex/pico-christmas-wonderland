@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- PICO OS 6 Spatial Awareness, Eye Tracking & Hand Tracking Permissions -->
+    <uses-permission android:name="com.picovr.permission.SPATIAL_DATA" />
+    <uses-permission android:name="com.picovr.permission.EYE_TRACKING" />
+    <uses-permission android:name="com.picovr.permission.HAND_TRACKING" />
+
+    <application
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_spatial_launcher"
+        android:label="@string/app_name"
+        android:name=".platform.SpatialApplication"
+        android:roundIcon="@mipmap/ic_spatial_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ChristmasWonderlandTheme"
+        tools:targetApi="31">
+        <activity
+            android:exported="true"
+            android:name=".platform.LaunchActivity"
+            android:theme="@style/Theme.ChristmasWonderlandTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- DefaultStage Configuration -->
+            <meta-data
+                android:name="pico.spatial.stage.id"
+                android:value="ChristmasWonderlandStage" />
+
+            <!-- StageStyle.Mixed ("1"): supports instant zero-reload switching between
+                 PASSTHROUGH_MR (real room VST) and VIRTUAL_SANCTUARY (360-degree opaque
+                 Nordic winter dome + snowfield floor) without tearing down SpatialView,
+                 ECS, SpatialAudio, PlaneTrackingManager, or EyeTrackingProvider. -->
+            <meta-data
+                android:name="pico.spatial.stage.style"
+                android:value="1" />
+
+            <!-- Keep user's real hands/arms naturally visible in both MR and Virtual Sanctuary -->
+            <meta-data
+                android:name="pico.spatial.stage.upperlimb"
+                android:value="1" />
+
+            <meta-data
+                android:name="pico.spatial.stage.immersion"
+                android:value="100" />
+            <meta-data
+                android:name="pico.spatial.stage.immersion_min"
+                android:value="100" />
+            <meta-data
+                android:name="pico.spatial.stage.immersion_max"
+                android:value="100" />
+        </activity>
+
+        <!-- 2-layer SDF spatial icon generated via pico-cli project icon -->
+        <meta-data
+            android:name="icon.3d.list"
+            android:resource="@array/icon_3d_list" />
+        <meta-data
+            android:name="icon.sdf.list"
+            android:resource="@array/icon_sdf_list" />
+    </application>
+</manifest>

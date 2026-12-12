@@ -1,0 +1,64 @@
+# PICO Vibe Lab release configuration (initialized via pico-release-cli-cn init)
+# Before running `pico-release-cli-cn add`, replace the placeholder screenshot paths and GitHub repo_url.
+
+app:
+  # Required, max 50 characters
+  name: "冬日魔盒：空间圣诞奇境工坊"
+  # Required, max 80 characters
+  slogan: "把书桌变成会下雪的 MR 圣诞水晶球！亲手挂装饰、点亮极光树、客厅打雪仗。"
+  # Required, max 1000 characters
+  description: |-
+    欢迎来到《冬日魔盒：空间圣诞奇境工坊》（SnowGlobe Room MR）——专为 PICO OS 6 混合现实打造的高颜值圣诞空间互动体验！
+
+    打开应用，一座桃花心木与暖金水晶球即刻降临你的真实书桌，包含覆盖新雪的圣诞树、温暖发光的姜饼雪屋与立体飘雪。
+    • 亲手装扮圣诞树：裸手捏合或手柄抓取红金彩球、发光星、薄荷拐杖糖、小雪人，磁吸挂上枝头，触发清脆 3D 空间水晶铃声。
+    • 盛大点灯仪式：一键点亮暖金彩灯与极光夜空，召唤红金圣诞雪橇绕树盘旋并在真实客厅绽放圣诞烟花。
+    • 桌面魔盒 ↔ 全屋奇境：自由切换桌面微缩摆件与等身客厅巨树，支持一键纯净打卡模式方便录屏。
+    • 30 秒雪球守护小游戏：丢雪球击退捣蛋雪怪、接住雪橇空投礼盒，赢取限定款「璀璨金星树顶」！
+    全部 3D 模型、48kHz 空间音效与分层图标均为 100% 原创 CC0 资产，零眩晕、全年龄合家欢。
+  # Required, select exactly 1 preset content tag key
+  tags:
+    - vibelab_server_vibe_app_tag_casual_puzzle
+  # Required: game | application
+  category: "game"
+  # Required: JPG/PNG, 1024x1024, <= 4MB
+  icon: "../assets-src/icons/icon_preview_composite.png"
+  # Required before `add`: JPG/PNG, 2560x1440, <= 5MB (capture on PICO headset per docs/viral-shoot-guide.md)
+  landscape: ""
+  # Required before `add`: 1-7 images, JPG/PNG, 2560x1440, <= 5MB each
+  detail_images: []
+  # Optional: 0-3 items; each item needs { file: "<.mp4, <= 500MB>", cover: "<JPG/PNG, 2560x1440, <= 5MB>" }
+  videos: []
+
+version:
+  # Required, max 50 characters
+  name: "1.0.0"
+  # Required, max 1000 characters
+  notes: "参加「圣诞空间奇境」征集赛。PICO × TRAE 圣诞空间奇境 V2 首发版本：支持真实桌/地平面磁吸与无级缩放、0ms 无损切换现实透视 MR 与 360° 极光雪夜幻境、原创低模北欧挂饰磁吸装扮、一键点灯烟花仪式、30 秒《圣诞空投打雪仗》赢挂饰玩法闭环及全套 100% 原创 CC0 3D 与空间音频资产。"
+  # Optional: contact email, max 155 bytes
+  contact_email: ""
+  # Optional: review notes, max 1000 characters
+  review_notes: |-
+    操作指南：支持裸手手势（捏合抓取挂件/发射雪球，戳击操作空间面板）与 PICO 手柄（Trigger 点选/发射雪球，Grip 抓取）。
+    内容与版权说明：纯本地离线混合现实体验，不采集或上传任何用户及房间数据；全部 11 个 .glb 模型、10 条 48kHz .wav 音频（含公版传统圣诞曲目原创八音盒编曲）及 2 层空间图标均为项目内脚本原创生成（CC0 1.0）。
+
+build:
+  # Required before `add`: https://github.com/<owner>/<repo>
+  repo_url: "https://github.com/Exalex/pico-christmas-wonderland"
+  # Required: public | private
+  repo_visibility: "public"
+  # Optional: 40-char non-zero hex commit SHA (omit to use local git HEAD)
+  # commit_sha: ""
+  # Required: android_spatial | unity | ue | godot | custom
+  tech_stack: "android_spatial"
+  # Required: Claude Code | Codex CLI | Cursor | GitHub Copilot | Trae CLI | custom
+  ai_tool: "Trae CLI"
+  # Required: AI model name used during development
+  ai_model: "Gemini"
+  # Required: at least 1 supported feature flag
+  features:
+    - mixed_reality
+    - hand_tracking
+    - controller_support
+  # Optional: 0-3 unique teammate names, max 20 characters each
+  teammates: []

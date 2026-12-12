@@ -1,0 +1,31 @@
+# Gradle & Android build artifacts
+build/
+**/build/
+.gradle/
+**/.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local machine configuration
+local.properties
+**/local.properties
+
+# IDE files
+.idea/
+**/.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated caches / logs
+*.log
+*.hprof
+captures/
+.cxx/
+**/.cxx/
+__pycache__/
+**/__pycache__/
+*.pyc
